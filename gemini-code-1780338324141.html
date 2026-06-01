@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wings and Drinks | Delicious Delivery</title>
+    <style>
+        /* --- ESTILOS GENERALES Y CONFIGURACIÓN --- */
+        @import url('https://fonts.googleapis.com/css2?family=Monoton&family=Poppins:wght@300;400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d0d13;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- EFECTOS DE LUCES NEÓN (ANIMACIONES) --- */
+        @keyframes neonGlowPink {
+            0%, 100% { text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 40px #ff007f; }
+            50% { text-shadow: 0 0 5px #ff007f, 0 0 15px #ff007f, 0 0 25px #ff007f; }
+        }
+
+        @keyframes neonGlowCyan {
+            0%, 100% { 
+                text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px #00f3ff;
+                box-shadow: 0 0 10px #00f3ff, inset 0 0 10px #00f3ff;
+            }
+            50% { 
+                text-shadow: 0 0 5px #00f3ff, 0 0 15px #00f3ff, 0 0 30px #00f3ff;
+                box-shadow: 0 0 15px #00f3ff, inset 0 0 5px #00f3ff;
+            }
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 19, 0.95);
+            border-bottom: 2px solid #ff007f;
+            box-shadow: 0 0 15px rgba(2ff, 0, 127, 0.5);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-family: 'Monoton', cursive;
+            font-size: 1.8rem;
+            color: #ff007f;
+            animation: neonGlowPink 3s infinite;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00f3ff;
+            text-shadow: 0 0 10px #00f3ff;
+        }
+
+        /* --- SECCIÓN HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #1a1a26 0%, #0d0d13 100%);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-family: 'Monoton', cursive;
+            color: #00f3ff;
+            animation: neonGlowCyan 2.5s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .btn-neon {
+            padding: 12px 30px;
+            border: 2px solid #ff007f;
+            color: #ff007f;
+            background: transparent;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 10px #ff007f;
+            transition: 0.4s;
+        }
+
+        .btn-neon:hover {
+            background: #ff007f;
+            color: #fff;
+            box-shadow: 0 0 30px #ff007f, 0 0 60px #ff007f;
+        }
+
+        /* --- SECCIÓN SUCURSAL (DELICIOUS DELIVERY - DINÁMICA) --- */
+        .sucursal-section {
+            padding: 100px 5%;
+            background: #11111a;
+            text-align: center;
+        }
+
+        .sucursal-title {
+            font-size: 2.5rem;
+            color: #ffaa00;
+            text-shadow: 0 0 10px #ffaa00;
+            margin-bottom: 10px;
+        }
+
+        .delivery-badge {
+            display: inline-block;
+            background: #00f3ff;
+            color: #000;
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            box-shadow: 0 0 15px #00f3ff;
+            margin-bottom: 40px;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: #1a1a26;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            border-color: #00f3ff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .price {
+            color: #ffaa00;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            background: #00f3ff;
+            border: none;
+            padding: 8px 15px;
+            color: #000;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #fff;
+            box-shadow: 0 0 10px #fff;
+        }
+
+        /* Carrito Dinámico */
+        .cart-box {
+            margin-top: 40px;
+            background: #1a1a26;
+            border: 2px dashed #ff007f;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 300px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+        }
+
+        /* --- SECCIÓN UBICACIÓN --- */
+        .location-section {
+            padding: 100px 5%;
+            text-align: center;
+            background: #0d0d13;
+        }
+
+        .map-mock {
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            margin: 30px auto 0 auto;
+            border: 3px solid #00f3ff;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #00f3ff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #1a1a26;
+            position: relative;
+        }
+
+        .map-icon {
+            font-size: 4rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        /* --- SECCIÓN CONTACTO --- */
+        .contact-section {
+            padding: 100px 5%;
+            background: #11111a;
+            text-align: center;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 30px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a26;
+            border: 2px solid #333;
+            color: #fff;
+            font-family: inherit;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff007f;
+            box-shadow: 0 0 10px #ff007f;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #222;
+            background: #0d0d13;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">WINGS & DRINKS</a>
+        <nav>
+            <a href="#delicious-delivery">Delicious Delivery</a>
+            <a href="#ubicacion">Ubicación</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>WINGS & DRINKS</h1>
+        <p>Las alitas más picantes, las bebidas más frías.</p>
+        <button class="btn-neon" onclick="location.href='#delicious-delivery'">Pedir Ahora</button>
+    </section>
+
+    <section id="delicious-delivery" class="sucursal-section">
+        <h2 class="sucursal-title">Delicious Delivery</h2>
+        <span class="delivery-badge">¡Sucursal de Envíos Activa!</span>
+        <p style="margin-bottom: 40px; color: #aaa;">Arma tu combo dynamic interactivo aquí abajo:</p>
+
+        <div class="menu-container">
+            <div class="menu-card">
+                <div class="menu-icon">🍗</div>
+                <h3>Alitas Atómicas x10</h3>
+                <p class="price">$10.99</p>
+                <button class="btn-add" onclick="agregarAlCarrito('Alitas Atómicas', 10.99)">Agregar</button>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🔥</div>
+                <h3>Alitas BBQ Honey x10</h3>
+                <p class="price">$11.50</p>
+                <button class="btn-add" onclick="agregarAlCarrito('Alitas BBQ Honey', 11.50)">Agregar</button>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍹</div>
+                <h3>Mojito de Neón</h3>
+                <p class="price">$5.99</p>
+                <button class="btn-add" onclick="agregarAlCarrito('Mojito de Neón', 5.99)">Agregar</button>
+            </div>
+            <div class="menu-card">
+                <div class="menu-icon">🍺</div>
+                <h3>Cerveza Ultra Fría</h3>
+                <p class="price">$3.50</p>
+                <button class="btn-add" onclick="agregarAlCarrito('Cerveza Ultra Fría', 3.50)">Agregar</button>
+            </div>
+        </div>
+
+        <div class="cart-box">
+            <h3>Tu Pedido Delivery</h3>
+            <p id="cart-status" style="margin: 15px 0; color: #888;">El carrito está vacío</p>
+            <h4 style="color: #00f3ff;">Total: $<span id="cart-total">0.00</span></h4>
+            <button class="btn-neon" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;" onclick="enviarPedido()">Confirmar Pedido</button>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="location-section">
+        <h2 class="sucursal-title" style="color: #00f3ff; text-shadow: 0 0 10px #00f3ff;">Nuestra Ubicación</h2>
+        <p>Visítanos en el corazón de la zona rosa o pide directo a tu casa.</p>
+        
+        <div class="map-mock">
+            <div class="map-icon">📍</div>
+            <h3>Av. Luces de Neón #777</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 5px;">Abierto todos los días de 4:00 PM a 2:00 AM</p>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <h2 class="sucursal-title" style="color: #ff007f; text-shadow: 0 0 10px #ff007f;">Contáctanos</h2>
+        <p>¿Tienes dudas, quejas o un evento privado? Escríbenos.</p>
+
+        <form id="contactForm" onsubmit="validarFormulario(event)">
+            <input type="text" id="nombre" placeholder="Tu Nombre" required>
+            <input type="email" id="correo" placeholder="Tu Correo Electrónico" required>
+            <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            <button type="submit" class="btn-neon">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Wings and Drinks - Todos los derechos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color: #ff007f;">Powered by Delicious Delivery</p>
+    </footer>
+
+    <script>
+        // --- LÓGICA DEL CARRITO DE COMPRAS (DELICIOUS DELIVERY) ---
+        let totalPedido = 0;
+        let itemsContados = 0;
+
+        function agregarAlCarrito(nombreProducto, precio) {
+            totalPedido += precio;
+            itemsContados++;
+            
+            // Actualizar interfaz dinámicamente
+            document.getElementById('cart-total').innerText = totalPedido.toFixed(2);
+            document.getElementById('cart-status').innerText = `Has agregado ${itemsContados} producto(s) a tu orden.`;
+            document.getElementById('cart-status').style.color = '#fff';
+        }
+
+        function enviarPedido() {
+            if (totalPedido === 0) {
+                alert("¡Aún no has añadido alitas ni bebidas a tu orden!");
+            } else {
+                alert(`🍔 ¡Pedido recibido en Delicious Delivery!\nTotal a pagar: $${totalPedido.toFixed(2)}\nTu orden ya se está preparando.`);
+                // Resetear carrito
+                totalPedido = 0;
+                itemsContados = 0;
+                document.getElementById('cart-total').innerText = "0.00";
+                document.getElementById('cart-status').innerText = "El carrito está vacío";
+                document.getElementById('cart-status').style.color = '#888';
+            }
+        }
+
+        // --- LÓGICA DEL FORMULARIO DE CONTACTO ---
+        function validarFormulario(event) {
+            event.preventDefault(); // Evita que la página se recargue
+            
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            
+            alert(`✨ ¡Gracias ${nombre}! Hemos recibido tu mensaje. Nos comunicaremos contigo a ${correo} lo antes posible.`);
+            
+            // Limpiar formulario
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
